@@ -1,0 +1,38 @@
+name: RosenpassMenuBar
+
+options:
+  bundleIdPrefix: com.rosenpass.macos
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    ENABLE_HARDENED_RUNTIME: "NO"
+    ENABLE_APP_SANDBOX: "NO"
+
+targets:
+  RosenpassMenuBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Rosenpass
+        CFBundleShortVersionString: "0.1.0"
+        LSUIElement: true
+        NSHumanReadableCopyright: MIT
+        LSMinimumSystemVersion: "13.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rosenpass.macos.menubar
+        INFOPLIST_KEY_LSUIElement: "YES"

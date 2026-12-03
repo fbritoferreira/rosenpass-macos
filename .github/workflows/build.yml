@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew install libsodium cmake llvm xcodegen shellcheck
+
+      - name: Build rosenpass
+        run: make build
+
+      - name: Test
+        run: make test
+
+      - name: Build menu-bar app
+        run: make app
+
+      - name: Package artifact
+        run: |
+          mkdir -p dist
+          cp .build/bin/rosenpass dist/
+          ditto -c -k --sequesterRsrc \
+            app/build/Build/Products/Release/RosenpassMenuBar.app \
+            dist/RosenpassMenuBar.zip
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rosenpass-macos
+          path: dist/
